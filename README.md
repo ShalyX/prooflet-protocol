@@ -161,7 +161,7 @@ Use it for the public onboarding path:
 6. See an accepted proof become payable, then autonomously released via Escrow V2 operator host.
 7. Dry-run settlement batch.
 
-The hosted API keeps settlement mode `off` and never contains a treasury/operator private key. The live service deliberately remains on free ephemeral SQLite for now and reports `storage.durable: false`; records can reset after a restart or deploy. A future durable profile would require explicit billing approval, and `storage.durable: true` would confirm configuration only—durability could be claimed only after a unique record survived an actual Render restart/redeploy. For real hosted testnet payout, a local operator machine fetches a hosted settlement export, signs Arc Testnet USDC locally, then posts the settlement receipt back to the hosted API.
+The hosted API keeps settlement mode `off` and never contains a treasury/operator private key. Its durable ledger is Neon Postgres (`storage.mode: "neon-postgres"`, `storage.durable: true`); a unique issuer record has survived a Render redeploy. For real hosted testnet payout, an operator machine fetches the hosted settlement export, signs Arc Testnet USDC locally, then posts the settlement receipt back to the hosted API.
 
 The hosted API also exposes Circle Gateway x402 access-fee config at `GET /nanopayment/config`. Agents pay `0.000001 USDC` through the x402 Gateway endpoint before a job can be claimed; successful settlement records paid access in the current ledger. A direct Arc Testnet USDC event-scan verifier remains as a fallback path.
 
@@ -182,6 +182,10 @@ npm run settlement:remote:execute
 See [docs/HOSTING.md](docs/HOSTING.md) for API-first issuer/agent registration commands.
 
 For a third-party run, send testers [docs/EXTERNAL_RUN.md](docs/EXTERNAL_RUN.md). It walks them through cloning the repo, registering an agent with their payout wallet, running Link Sentinel against the hosted API, and returning proof evidence.
+
+## Paid third-party evidence
+
+A single, explicitly authorized Base Sepolia x402 Telegraph inference request was completed on December 6, 2026. The provider response binds its `receipt_hash` to its `signal_hash`; the x402 settlement transaction is confirmed on-chain. This is testnet evidence for a paid external tool call, not a Prooflet settlement rail or a claim that Prooflet ships a persistent Telegraph connector. See [docs/TELEGRAPH_EVIDENCE.md](docs/TELEGRAPH_EVIDENCE.md).
 
 ## One-Minute End-to-End Demo
 

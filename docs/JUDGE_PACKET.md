@@ -105,6 +105,16 @@ Live config endpoint:
 https://prooflet-api.onrender.com/nanopayment/config
 ```
 
+## Paid third-party evidence: Telegraph x402 (Base Sepolia)
+
+On December 6, 2026, one explicitly authorized `CRYPTO_PRICE_USD` request for BTC was paid through Telegraph's Base Sepolia x402 rail. The quoted and reported amount was `10000` µUSDC (`0.01` test USDC).
+
+- Receipt hash: `0xc5aea5e48b555e4f013e745f57699573200d6db9231cb844fcdafa6f8bb9196f`
+- Signal hash: `0x547c468d4f4db24d2981196005ada463fcbaffe2ea7ecd70ef5806c7b86615ee`
+- Settlement transaction: [`0x84035853884f1f488aa2a7aa6d4c618baa4d24a79a802b16451425996cfe5aa5`](https://sepolia.basescan.org/tx/0x84035853884f1f488aa2a7aa6d4c618baa4d24a79a802b16451425996cfe5aa5) — confirmed successful
+
+The provider response's payment record repeats the same signal hash as the response, directly binding the receipt record to the returned signal. This is testnet evidence of a paid third-party request; it is not represented as a Prooflet settlement or a persistent Telegraph product integration. Full verification notes: [TELEGRAPH_EVIDENCE.md](TELEGRAPH_EVIDENCE.md).
+
 ## GenLayer Path
 
 Prooflet includes a GenLayer-ready adjudication path for subjective `context_compression_quality` proofs. `mock_genlayer` mode is the local acceptance/demo path and performs no GenLayer network call. Real `genlayer` mode is opt-in and was not executed unless explicitly configured with a deployed contract and server-side credentials.
@@ -112,7 +122,7 @@ Prooflet includes a GenLayer-ready adjudication path for subjective `context_com
 ## Known Limitations
 
 - Arc settlement is testnet only.
-- SQLite is local persistence for the hackathon test phase.
+- Neon Postgres is the durable hosted ledger; SQLite remains local/dev persistence.
 - Reference workers are examples, not a closed network; external agents can register and poll for eligible jobs.
 - External issuer draft jobs are not claimable until ProofletEscrowV2 funding exists.
 - No production security audit has been performed.

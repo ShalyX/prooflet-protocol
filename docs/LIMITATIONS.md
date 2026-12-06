@@ -14,6 +14,7 @@ Prooflet is a hackathon/test-phase implementation. Current limitations are expli
 - **No mainnet support.** The UI, documentation, scripts, and settlement checks describe testnet value only.
 - **Local development keys are convenience credentials.** Production seeding is disabled, and known source-visible development key hashes are revoked during migration and every production database open.
 - **Frontend replay data is demonstrative and isolated.** Current job, proof, reputation, treasury, and settlement state comes only from the connected API. API failure renders unavailable state rather than fixtures. Historical Lepton settlement receipts are labeled archived/committed evidence, while synthetic worker controls require explicit browser-only replay mode.
+- **Telegraph evidence is a one-off testnet run, not a product rail.** The documented paid x402 request verifies provider receipt-to-signal linkage but does not make Telegraph part of Prooflet settlement or claim a persistent connector.
 
 These constraints keep the project honest: the protocol demonstrates agent micro-labor and Arc Testnet settlement without presenting hackathon infrastructure as a production financial system.
 
