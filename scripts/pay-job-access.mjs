@@ -17,7 +17,7 @@ const chain = flags.chain || process.env.GATEWAY_CHAIN || "arcTestnet";
 const maxAmount = flags.maxAmount || process.env.GATEWAY_MAX_AMOUNT || "0.000001";
 const autoDeposit = flags.autoDeposit || process.env.GATEWAY_AUTO_DEPOSIT || null;
 
-const client = new GatewayClient({ chain, privateKey });
+const client = new GatewayClient({ chain, privateKey, rpcUrl: process.env.ARC_RPC_URL });
 const buyer = client.account.address;
 const target = `${apiUrl}/jobs/${encodeURIComponent(jobId)}/gateway-access?agentId=${encodeURIComponent(agentId)}`;
 

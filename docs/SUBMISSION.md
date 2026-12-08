@@ -34,18 +34,36 @@ External issuer onboarding, Circle issuer wallet provisioning, top-up readiness,
 
 ## Escrow Lifecycle (Arc Testnet)
 
-Pre-assigned Escrow V1 lifecycle proven on Arc Testnet:
+### Escrow V1 — Pre-assigned Demo (archived)
 
-| Phase | TX |
-|---|---|
-| Deploy | `0xcbd471...1452d3a` |
-| Fund | `0x2a81fb...4404d60` |
-| Release | `0xed7522...4626ef9` |
-| Contract | `0xb3397ce196ebf553b8e951abaf75c18785c7e69a` |
-| Job | `job_link_1782741166956_fb45ef65` (0.002 USDC) |
-| Proof | `proof_agent_lynx_1782741794394_095f079b` |
+|| Phase | TX |
+|---|---|---|
+|| Deploy | `0xcbd471...1452d3a` |
+|| Fund | `0x2a81fb...4404d60` |
+|| Release | `0xed7522...4626ef9` |
+|| Contract | `0xb3397ce196ebf553b8e951abaf75c18785c7e69a` |
+|| Job | `job_link_1782741166956_fb45ef65` (0.002 USDC) |
+|| Proof | `proof_agent_lynx_1782741794394_095f079b` |
 
 Arcscan: [Escrow](https://testnet.arcscan.app/address/0xb3397ce196ebf553b8e951abaf75c18785c7e69a) · [Release](https://testnet.arcscan.app/tx/0xed7522a39b15bf9be0a1d94a9ee4d42cc69807d5f4108cb343bb44e514626ef9)
+
+### Escrow V2 — Open Marketplace (live, verified Dec 8 2026)
+
+Full open-market loop executed end-to-end on Arc Testnet: draft → fundJob → Circle Gateway x402 access → claim → proof → operator release.
+
+|| Phase | Evidence |
+|---|---|---|
+|| Contract | `0x55bde7d3546f3e6e534a508a9b96d4e8d839eee9` |
+|| Deploy TX | `0x1b30b1b110d5f4b4a4c93fe02f7c196845334b8a4a9b7b4fbe37bf72b84c5c29` |
+|| Fund TX | `0x391a539b8187ca73b57084643eb188d876fc8a6faf82d10e8dbcd915673adb24` |
+|| Job | `job_x402_e2e_mxdvg7sb` (0.003 USDC) |
+|| Proof | `proof_job_x402_e2e_mxdvg7sb` (accepted, payable) |
+|| Agent payout | `0xC2094270dc7d17C1578a975dd1Aa50578c034Be4` |
+|| Release TX | `0xf7f665dc06521fe3e34b560d3cf08aec5b95b9a0cfcb406cf55de878cc320759` |
+|| Release block | 76155775 |
+|| Explorer | https://testnet.arcscan.app/tx/0xf7f665dc06521fe3e34b560d3cf08aec5b95b9a0cfcb406cf55de878cc320759 |
+
+Circle Gateway x402: seller `0x8183B2Ee13AAd958c9D28368AbdC7d230512FE6c` ≠ payer `0xC2094270dc7d17C1578a975dd1Aa50578c034Be4` (no self-transfer; `selfSellerRisk: false`).
 
 Link Sentinel performs real HTTP requests, measures response time, hashes response bodies, and submits proof through the API. Jobs, claims, proofs, reputation events, batches, transactions, and failures persist in SQLite. Approved proofs become payable; rejected and pending proofs are excluded. The settlement path has executed confirmed Arc Testnet USDC transfers.
 
